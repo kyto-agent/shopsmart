@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ShopSmart, unit price &amp; GST calculator</title>
+<meta name="description" content="A tiny commerce project: compare packs by unit price, build a GST bill, get a consumer tip. No login, no server needed." />
+<link rel="stylesheet" href="styles.css" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛒</text></svg>" />
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-inner">
+    <div class="brand">
+      <span class="mark">₹</span>
+      <div>
+        <h1>ShopSmart</h1>
+        <p>Enter what is in your basket once. Get the cheaper pack, the GST bill and a consumer tip.</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="ghost" id="demoBtn" type="button">Load an example</button>
+      <button class="ghost" id="resetBtn" type="button">Clear</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="card" id="itemsCard" aria-labelledby="itemsH">
+    <div class="card-head">
+      <h2 id="itemsH">1. Your basket</h2>
+      <button class="link" id="addItem" type="button">+ add another pack</button>
+    </div>
+    <p class="hint">Price is what the pack costs. Size is how much is inside it, so a 1 kg pack is <b>1</b> <i>pcs</i> or <b>1000</b> <i>g</i>, pick whichever is easier.</p>
+
+    <div class="table-scroll">
+      <table class="items" id="itemTable">
+        <thead>
+          <tr>
+            <th class="c-name">Item</th>
+            <th class="c-num">Price ₹</th>
+            <th class="c-qty">Qty</th>
+            <th class="c-size">Size</th>
+            <th class="c-unit">Unit</th>
+            <th class="c-cost">₹ per unit</th>
+            <th class="c-del"><span class="sr">Remove</span></th>
+          </tr>
+        </thead>
+        <tbody id="itemBody"></tbody>
+      </table>
+    </div>
+    <div class="empty" id="emptyNote">Nothing here yet, press <b>Load an example</b> or add a pack.</div>
+  </section>
+
+  <div class="cols">
+    <section class="card" aria-labelledby="cmpH">
+      <div class="card-head">
+        <h2 id="cmpH">2. Which pack is worth it</h2>
+      </div>
+      <div id="cmpBody" class="cmp"></div>
+      <p class="hint note">The big pack is usually cheaper per gram, but not always. Comparing the unit price is the only way to see it, and shops may sell below MRP, which is allowed.</p>
+    </section>
+
+    <section class="card" aria-labelledby="billH">
+      <div class="card-head">
+        <h2 id="billH">3. GST bill</h2>
+        <button class="link" id="printBtn" type="button">print / PDF</button>
+      </div>
+      <div class="controls">
+        <label>
+          GST rate
+          <select id="rate">
+            <option value="0">0%</option>
+            <option value="5">5%</option>
+            <option value="12">12%</option>
+            <option value="18" selected>18%</option>
+            <option value="28">28%</option>
+          </select>
+        </label>
+        <label>
+          Supply
+          <select id="supply">
+            <option value="intra" selected>Inside the state</option>
+            <option value="inter">To another state</option>
+          </select>
+        </label>
+        <label class="check">
+          <input type="checkbox" id="inclusive" />
+          <span>Prices already include GST</span>
+        </label>
+      </div>
+      <div class="receipt" id="receipt"></div>
+    </section>
+  </div>
+
+  <section class="card tip-card" aria-labelledby="tipH">
+    <div class="card-head">
+      <h2 id="tipH">4. Consumer tip</h2>
+      <span class="badge" id="tipMode">built-in</span>
+    </div>
+    <p class="tip" id="tip">Add a couple of packs above and a tip will appear here.</p>
+    <div class="tip-actions">
+      <button class="primary" id="tipBtn" type="button">Ask for a sharper tip</button>
+      <span class="hint" id="tipNote"></span>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p>Works offline. Nothing is uploaded until you press <i>Ask for a sharper tip</i>, and only a one-line summary of your basket is sent.</p>
+  </footer>
+</main>
+
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "shopsmart",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Tiny commerce project: unit price comparison + GST bill + consumer tip",
+  "scripts": {
+    "test": "node test/calc.test.js",
+    "dev": "vercel dev"
+  }
+}
